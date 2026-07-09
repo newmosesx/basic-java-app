@@ -1,4 +1,4 @@
-package demo.prototype.trainee;
+package demo.prototype;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

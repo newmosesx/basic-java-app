@@ -1,4 +1,4 @@
-package demo.prototype.trainee;
+package demo.prototype;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
