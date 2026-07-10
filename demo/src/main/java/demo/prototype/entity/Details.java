@@ -1,11 +1,9 @@
 package demo.prototype.entity;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -19,13 +17,16 @@ import lombok.*;
 public class Details {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer id;
+    private Integer id;
 
+    @Column(name = "title")
     @NotBlank
-    String title;
+    private String title;
 
-    String description;
+    @Column(name = "description")
+    private String description;
 
+    @Column(name = "download_date")
     @NotNull
-    LocalDate download_date;
+    private LocalDate download_date;
 }

@@ -12,13 +12,13 @@ import lombok.*;
 @NoArgsConstructor
 public class DetailsDto {
     @NotBlank
-    String title;
+    private String title;
 
-    String description;
-
-    @NotNull
-    LocalDate download_date;
+    private String description;
 
     @NotNull
-    Boolean status;
+    private LocalDate download_date;
+
+    @NotNull
+    private Boolean status;
 }

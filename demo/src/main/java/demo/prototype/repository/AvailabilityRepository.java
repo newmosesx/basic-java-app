@@ -1,12 +1,12 @@
 package demo.prototype.repository;
 
 import demo.prototype.entity.Availability;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface AvailabilityRepository {
-    List<Availability> findByTitle(String title);
-    void save(Availability obj);
+public interface AvailabilityRepository extends JpaRepository<Availability, Integer> {
+    Optional<Availability> findById(Integer id);
 }

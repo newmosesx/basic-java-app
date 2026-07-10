@@ -3,26 +3,51 @@ package demo.prototype.services;
 import demo.prototype.dto.DetailsDto;
 import demo.prototype.entity.Availability;
 import demo.prototype.entity.Details;
+import demo.prototype.exception.ObjectNotFoundException;
 import demo.prototype.repository.AvailabilityRepository;
 import demo.prototype.repository.DetailsRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class AppHandlingServices {
     AvailabilityRepository availabilityRepo;
     DetailsRepository detailRepo;
 
-
-    public List<Details> getDetailsByTitle(String title){
-        return detailRepo.findByTitle(title);
+    public AppHandlingServices(AvailabilityRepository availabilityRepo, DetailsRepository detailRepo) {
+        this.availabilityRepo = availabilityRepo;
+        this.detailRepo = detailRepo;
     }
 
-    public List<Availability> getAvailabilityByTitle(String title){
-        return availabilityRepo.findByTitle(title);
+    public List<Details> getDetailsByTitle(String title){
+        if (detailRepo.findByTitle(title).isPresent()){
+            try{
+                return detailRepo.findByTitle(title).get();
+            } catch (NoSuchElementException e){
+                throw new ObjectNotFoundException("NotFound");
+            }
+        }
+        throw new ObjectNotFoundException("NotFound");
+    }
+
+    public Availability getAvailabilityById(Integer id){
+        if (availabilityRepo.findById(id).isPresent()){
+            try{
+                return availabilityRepo.findById(id).get();
+            } catch (NoSuchElementException e){
+                throw new ObjectNotFoundException("NotFound");
+            }
+        }
+        throw new ObjectNotFoundException("NotFound");
+    }
+
+    public Details saveToDetailsRepo(Details appDetails){
+        return detailRepo.save(appDetails);
     }
 
     public void addAppDetails(DetailsDto detailsObject){
@@ -32,14 +57,18 @@ public class AppHandlingServices {
                 .download_date(detailsObject.getDownload_date())
                 .build();
 
-        detailRepo.save(appDetails);
-        addAppAvailability(detailsObject);
+        addAppAvailability(saveToDetailsRepo(appDetails), detailsObject.getStatus());
     }
 
-    public void addAppAvailability(DetailsDto availabilityObject){
+    public Availability saveToAvailabilityRepo(Availability appAvailability){
+        return availabilityRepo.save(appAvailability);
+    }
+
+    public void addAppAvailability(Details details, Boolean stat){
         Availability appAvailability = Availability.builder()
-                .status(availabilityObject.getStatus())
+                .details(details)
+                .status(stat)
                 .build();
-        availabilityRepo.save(appAvailability);
+        saveToAvailabilityRepo(appAvailability);
     }
 }

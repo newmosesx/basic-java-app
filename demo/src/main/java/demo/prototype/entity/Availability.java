@@ -1,9 +1,6 @@
 package demo.prototype.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
@@ -17,8 +14,13 @@ public class Availability {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer id;
+    private Integer id;
 
+    @OneToOne
+    @JoinColumn(name = "details_id", nullable = false)
+    private Details details;
+
+    @Column(name = "status")
     @NotNull
-    Boolean status;
+    private Boolean status;
 }
