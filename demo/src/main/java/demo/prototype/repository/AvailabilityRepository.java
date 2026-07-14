@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface AvailabilityRepository extends JpaRepository<Availability, Integer> {
-    Optional<Availability> findById(Integer id);
+public interface AvailabilityRepository extends JpaRepository<Availability, Long> {
+    Optional<Availability> findById(Long id);
 }

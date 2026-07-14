@@ -16,7 +16,7 @@ class AvailabilityTest {
         AvailabilityTest.details = Details.builder()
                 .title("Weather")
                 .description("Yesterday's weather only.")
-                .download_date(LocalDate.parse("2007-12-03"))
+                .downloadDate(LocalDate.parse("2007-12-03"))
                 .build();
 
         AvailabilityTest.availability = Availability.builder()

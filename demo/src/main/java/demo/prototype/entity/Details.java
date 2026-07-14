@@ -17,7 +17,7 @@ import lombok.*;
 public class Details {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(name = "title")
     @NotBlank
@@ -28,5 +28,5 @@ public class Details {
 
     @Column(name = "download_date")
     @NotNull
-    private LocalDate download_date;
+    private LocalDate downloadDate;
 }

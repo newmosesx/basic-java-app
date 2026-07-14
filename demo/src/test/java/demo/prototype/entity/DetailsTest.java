@@ -18,7 +18,7 @@ class DetailsTest {
         DetailsTest.details = Details.builder()
                 .title("Tomorrow")
                 .description("Yesterday")
-                .download_date(LocalDate.parse("2007-12-03"))
+                .downloadDate(LocalDate.parse("2007-12-03"))
                 .build();
     }
 
@@ -26,7 +26,7 @@ class DetailsTest {
     void buildTest() {
 
         // Act+ Assert
-        assertEquals(LocalDate.of(2007, 12, 3), details.getDownload_date());
+        assertEquals(LocalDate.of(2007, 12, 3), details.getDownloadDate());
         assertEquals("Yesterday", details.getDescription());
         assertEquals("Tomorrow", details.getTitle());
     }
@@ -47,6 +47,6 @@ class DetailsTest {
     @Test
     void getDownload_date() {
         // Act+ Assert
-        assertEquals(LocalDate.of(2007,12, 3), details.getDownload_date());
+        assertEquals(LocalDate.of(2007,12, 3), details.getDownloadDate());
     }
 }

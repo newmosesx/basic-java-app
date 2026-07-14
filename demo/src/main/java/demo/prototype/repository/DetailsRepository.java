@@ -8,6 +8,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface DetailsRepository extends JpaRepository<Details, Integer> {
+public interface DetailsRepository extends JpaRepository<Details, Long> {
     Optional<List<Details>> findByTitle(String title);
 }

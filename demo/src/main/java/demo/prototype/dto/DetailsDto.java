@@ -17,7 +17,7 @@ public class DetailsDto {
     private String description;
 
     @NotNull
-    private LocalDate download_date;
+    private LocalDate downloadDate;
 
     @NotNull
     private Boolean status;

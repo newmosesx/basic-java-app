@@ -25,25 +25,19 @@ public class AppHandlingServices {
     }
 
     public List<Details> getDetailsByTitle(String title){
-        if (detailRepo.findByTitle(title).isPresent()){
-            try{
-                return detailRepo.findByTitle(title).get();
-            } catch (NoSuchElementException e){
-                throw new ObjectNotFoundException("NotFound");
-            }
+        try{
+            return detailRepo.findByTitle(title).get();
+        } catch (NoSuchElementException e){
+            throw new ObjectNotFoundException("NotFound");
         }
-        throw new ObjectNotFoundException("NotFound");
     }
 
-    public Availability getAvailabilityById(Integer id){
-        if (availabilityRepo.findById(id).isPresent()){
-            try{
-                return availabilityRepo.findById(id).get();
-            } catch (NoSuchElementException e){
-                throw new ObjectNotFoundException("NotFound");
-            }
+    public Availability getAvailabilityById(Long id){
+        try{
+            return availabilityRepo.findById(id).get();
+        } catch (NoSuchElementException e){
+            throw new ObjectNotFoundException("NotFound");
         }
-        throw new ObjectNotFoundException("NotFound");
     }
 
     public Details saveToDetailsRepo(Details appDetails){
@@ -54,7 +48,7 @@ public class AppHandlingServices {
         Details appDetails = Details.builder()
                 .title(detailsObject.getTitle())
                 .description(detailsObject.getDescription())
-                .download_date(detailsObject.getDownload_date())
+                .downloadDate(detailsObject.getDownloadDate())
                 .build();
 
         addAppAvailability(saveToDetailsRepo(appDetails), detailsObject.getStatus());
