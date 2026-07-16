@@ -37,7 +37,15 @@ public class AppHandlingServices {
         try{
             return availabilityRepo.findById(id).get();
         } catch (NoSuchElementException e){
-            throw new ObjectNotFoundException("NotFound");
+            throw new ObjectNotFoundException("CustomNotFound.");
+        }
+    }
+
+    public Details getDetailsById(Long id){
+        try{
+            return detailRepo.findById(id).get();
+        } catch (NoSuchElementException e){
+            throw new ObjectNotFoundException("CustomNotFound.");
         }
     }
 
