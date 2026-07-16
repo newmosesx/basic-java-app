@@ -25,11 +25,12 @@ public class AppHandlingServices {
     }
 
     public List<Details> getDetailsByTitle(String title){
-        try{
-            return detailRepo.findByTitle(title).get();
-        } catch (NoSuchElementException e){
-            throw new ObjectNotFoundException("NotFound");
+        List<Details> details = detailRepo.findByTitle(title)
+                .orElseThrow(() -> new ObjectNotFoundException("No app found with title: " + title));
+        if (details.isEmpty()) {
+            throw new ObjectNotFoundException("No app found with title: " + title);
         }
+        return details;
     }
 
     public Availability getAvailabilityById(Long id){
