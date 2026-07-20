@@ -17,8 +17,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -53,9 +52,10 @@ class ApplicationIntegrationTest {
                 }
                 """.formatted(LocalDate.now());
 
-        mockMvc.perform(post("/app/handling/add/details")
+        mockMvc.perform(post("/apps/add/details")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                        .content(body)
+                        .header("api-key", "test-key"))
                 .andExpect(status().isNoContent());
 
         List<Details> saved = detailsRepository.findByTitle("Companion").orElseThrow();
@@ -65,9 +65,10 @@ class ApplicationIntegrationTest {
 
     @Test
     void postDetailsInvalidBodyIsRejectedAndNothingPersisted() throws Exception {
-        mockMvc.perform(post("/app/handling/add/details")
+        mockMvc.perform(post("/apps/add/details")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{}"))
+                        .content("{}")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isBadRequest());
 
         assertEquals(0, detailsRepository.count());
@@ -84,19 +85,21 @@ class ApplicationIntegrationTest {
                 }
                 """.formatted(LocalDate.now());
 
-        mockMvc.perform(post("/app/handling/add/details")
+        mockMvc.perform(post("/apps/add/details")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                        .content(body)
+                        .header("api-key", "test-key"))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "availability", "Brother App"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "Brother App")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value(true));
     }
 
     @Test
-    void getWithUnknownModeReturnsBadRequest() throws Exception {
+    void getWithUnknownEndpointReturnsBadRequest() throws Exception {
         Details details = detailsRepository.save(Details.builder()
                 .title("Weather")
                 .description("Yesterday's weather only.")
@@ -108,15 +111,17 @@ class ApplicationIntegrationTest {
                 .status(false)
                 .build());
 
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "nonsense", "Weather"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "Weather")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void getUnknownTitleReturnsNotFound() throws Exception {
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "availability", "DoesNotExist"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "DoesNotExist")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isNotFound());
     }
 }

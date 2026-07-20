@@ -16,8 +16,8 @@ import java.util.Optional;
 
 @Service
 public class AppHandlingServices {
-    AvailabilityRepository availabilityRepo;
-    DetailsRepository detailRepo;
+    private AvailabilityRepository availabilityRepo;
+    private DetailsRepository detailRepo;
 
     public AppHandlingServices(AvailabilityRepository availabilityRepo, DetailsRepository detailRepo) {
         this.availabilityRepo = availabilityRepo;

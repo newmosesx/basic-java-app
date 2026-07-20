@@ -29,13 +29,13 @@ import static org.mockito.Mockito.*;
 class AppHandlingServicesTest {
  
     @Mock
-    AvailabilityRepository availabilityRepo;
+    private AvailabilityRepository availabilityRepo;
 
     @Mock
-    DetailsRepository detailRepo;
+    private DetailsRepository detailRepo;
 
     @InjectMocks
-    AppHandlingServices appService;
+    private AppHandlingServices appService;
 
     @Test
     @Order(1)
@@ -129,7 +129,7 @@ class AppHandlingServicesTest {
         appService.addAppAvailability(detailsOne, true);
 
         //Assert
-        verify(appService.availabilityRepo).save(any(Availability.class));
+        verify(availabilityRepo).save(any(Availability.class));
     }
 
     @Test

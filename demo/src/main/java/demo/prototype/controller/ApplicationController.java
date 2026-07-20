@@ -19,7 +19,7 @@ import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 @RequestMapping("/apps")
 public class ApplicationController {
 
-    AppHandlingServices appHServices;
+    private AppHandlingServices appHServices;
 
     public ApplicationController(AppHandlingServices appHServices) {
         this.appHServices = appHServices;

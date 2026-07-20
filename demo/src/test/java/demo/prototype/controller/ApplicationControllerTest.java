@@ -3,6 +3,7 @@ package demo.prototype.controller;
 import demo.prototype.dto.DetailsDto;
 import demo.prototype.entity.Availability;
 import demo.prototype.entity.Details;
+import demo.prototype.interceptor.ApiKeyInterceptor;
 import demo.prototype.services.AppHandlingServices;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,8 +41,9 @@ class ApplicationControllerTest {
         when(appHServices.getDetailsByTitle("myApp")).thenReturn(List.of(details));
         when(appHServices.getAvailabilityById(1L)).thenReturn(availability);
 
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "availability", "myApp"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "myApp")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isOk());
 
         verify(appHServices).getDetailsByTitle("myApp");
@@ -56,8 +58,9 @@ class ApplicationControllerTest {
         when(appHServices.getDetailsByTitle("myApp")).thenReturn(List.of(details));
         when(appHServices.getAvailabilityById(2L)).thenReturn(mock(Availability.class));
 
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "AVAILABILITY", "myApp"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "myApp")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isOk());
     }
 
@@ -65,14 +68,13 @@ class ApplicationControllerTest {
     void findAppInformationUnknownModeReturnsBadRequest() throws Exception {
         when(appHServices.getDetailsByTitle("myApp")).thenReturn(List.of());
 
-        mockMvc.perform(get("/app/handling/finding/details/{mode}/{item}",
-                        "something-else", "myApp"))
+        mockMvc.perform(get("/apps/find/name/{item}",
+                        "myApp")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isBadRequest());
 
         verify(appHServices, never()).getAvailabilityById(anyLong());
     }
-
-    // ---------- POST /app/handling/add/details ----------
 
     @Test
     void addAppInformationValidBodyReturnsNoContent() throws Exception {
@@ -87,9 +89,10 @@ class ApplicationControllerTest {
                 }
                 """.formatted(downloadDate);
 
-        mockMvc.perform(post("/app/handling/add/details")
+        mockMvc.perform(post("/apps/add/details")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                        .content(body)
+                        .header("api-key", "test-key"))
                 .andExpect(status().isNoContent());
 
         verify(appHServices).addAppDetails(any(DetailsDto.class));
@@ -97,9 +100,10 @@ class ApplicationControllerTest {
 
     @Test
     void addAppInformationInvalidBodyReturnsBadRequest() throws Exception {
-        mockMvc.perform(post("/app/handling/add/details")
+        mockMvc.perform(post("/apps/add/details")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{}"))
+                        .content("{}")
+                        .header("api-key", "test-key"))
                 .andExpect(status().isBadRequest());
 
         verify(appHServices, never()).addAppDetails(any());
